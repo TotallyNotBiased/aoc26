@@ -1,0 +1,17 @@
+# Ignore everything
+*
+# Allow all directories
+!*/
+# Allow all files with an extension
+!*.*
+# Allow specific files without extension 
+!LICENSE
+
+# Follow AoC rules
+cookie.txt
+input.txt
+
+# build system stuff
+.direnv/
+.envrc
+
