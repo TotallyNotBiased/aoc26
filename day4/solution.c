@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #include "../util/hashmap/hashmap.h"
 
 #define MAX_SIZE 64
@@ -116,16 +117,43 @@ int main() {
 
   int total = 0;
   for (int code = 0; barcodes[code] != NULL; code++) {
-    char *s = barcodes[code];
+    char s[64];
+    strcpy(s, barcodes[code]);
     total += max_instructions_in_string(s);
   }
 
-  printf("Total instructions: %d", total);
+  printf("Total instructions: %d\n", total);
 
   // part 2:
   // just use same algo.
-  
+  // stripping whitespace is a nightmare though.
+  size_t total_len = 0;
+  size_t count = 3968;
 
+  for (size_t i = 0; i < count; i++) {
+      if (!barcodes[i]) continue;
+      for (const char* p = barcodes[i]; *p != '\0'; p++) {
+          if (!isspace((unsigned char)*p)) {
+              total_len++;
+          }
+      }
+  }
+
+  char* result = malloc(total_len + 1);
+
+  // copy non-whitespace characters
+  size_t pos = 0;
+  for (size_t i = 0; i < count; i++) {
+      if (!barcodes[i]) continue;
+      for (const char* p = barcodes[i]; *p != '\0'; p++) {
+          if (!isspace((unsigned char)*p)) {
+              result[pos++] = *p;
+          }
+      }
+  }
+  result[pos] = '\0';
+  
+  printf("Total instructions (long string): %d", max_instructions_in_string(result));
   
   return 0;
 }
